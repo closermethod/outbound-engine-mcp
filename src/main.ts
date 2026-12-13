@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Outbound Engine MCP Server v1.0
- * By Elisabeth Hitz — the cold-outreach method behind The Outbound Engine.
+ * By Elisabeth Hitz, the cold-outreach method behind The Outbound Engine.
  *
  * One engine, any target: brand deals, UGC, newsletter sponsorships, jobs, podcasts.
  * 6 tools for AI agents (and humans) to STRUCTURE, AUDIT, and SEQUENCE cold outreach.
@@ -10,7 +10,7 @@
  * reply. The deal closes in the follow-up. Every tool in this server enforces that.
  *
  * This MCP does NOT send messages and does NOT scrape prospects. It is the method
- * layer: give it a draft, a target type, or a reply — get back structure, violations,
+ * layer: give it a draft, a target type, or a reply, get back structure, violations,
  * and the next move.
  *
  * DISCLAIMER: Outputs are structured outreach-method frameworks based on documented
@@ -37,25 +37,25 @@ const MCP_META = {
 } as const;
 
 // =====================================================
-// THE ENGINE — CORE RULES
+// THE ENGINE. CORE RULES
 // =====================================================
 const CORE_RULES = {
   one_rule: "A cold pitch is not trying to close a deal. It is trying to get a reply. The deal closes in the follow-up.",
   formula: {
-    hook: "1-2 sentences. Make it about them. Reference one specific, real thing you found by looking — a detail only someone who actually looked would know. Never 'I love your brand.'",
-    bridge: "1-2 sentences. Connect what you do to their specific need. Lead with a proof point (a result, a number, a name). Never open with 'I'm a [role]' — nobody cares what you are, they care what you can do for them.",
+    hook: "1-2 sentences. Make it about them. Reference one specific, real thing you found by looking, a detail only someone who actually looked would know. Never 'I love your brand.'",
+    bridge: "1-2 sentences. Connect what you do to their specific need. Lead with a proof point (a result, a number, a name). Never open with 'I'm a [role]', nobody cares what you are, they care what you can do for them.",
     soft_ask: "1 sentence. Ask for a conversation or permission to send something small. Never money. Never a rate. Never 'will you hire me.' The ask is: 'want me to send over [2-3 concepts / angles / a short version]?'"
   },
   length_rule: "Short is a signal of confidence. Long cold messages scream desperation. Target: under ~90 words total.",
-  research_rule: "You cannot HOOK without a signal. Find ONE specific true thing (recent launch, post, raise, hire, publish). Write it in five words — that becomes line one. No signal, no pitch: skip the target."
+  research_rule: "You cannot HOOK without a signal. Find ONE specific true thing (recent launch, post, raise, hire, publish). Write it in five words, that becomes line one. No signal, no pitch: skip the target."
 };
 
 // =====================================================
-// TARGET PACKS — the 4 variables that swap per target
+// TARGET PACKS, the 4 variables that swap per target
 // =====================================================
 const TARGET_PACKS: Record<string, any> = {
   brand_deal: {
-    who_to_pitch: "Partnerships or marketing lead — not the generic brand inbox",
+    who_to_pitch: "Partnerships or marketing lead, not the generic brand inbox",
     signal_to_research: "Are they running creator/paid social ads right now? Recent creator collabs, product launches, seasonal campaigns.",
     proof_to_lead_with: "A past video's hook rate, CTR, or a named brand result",
     soft_ask_object: "2-3 content concepts tailored to their current campaign",
@@ -71,12 +71,12 @@ const TARGET_PACKS: Record<string, any> = {
   newsletter_sponsorship: {
     who_to_pitch: "The operator/founder of the newsletter (sponsoring) or the sponsor's growth lead (selling placements)",
     signal_to_research: "Their current sponsors, send frequency, what categories they have and have not run",
-    proof_to_lead_with: "Audience quality stats: open rate, click rate, niche density — not raw subscriber count",
+    proof_to_lead_with: "Audience quality stats: open rate, click rate, niche density, not raw subscriber count",
     soft_ask_object: "A one-line placement idea or a sample ad slot mockup",
     common_mistakes: ["Leading with list size instead of engagement", "Quoting CPM in the first message", "Pitching a sponsor whose product mismatches the audience"]
   },
   job: {
-    who_to_pitch: "Hiring manager or founder — never careers@",
+    who_to_pitch: "Hiring manager or founder, never careers@",
     signal_to_research: "A recent raise, launch, team expansion, or the role posting itself",
     proof_to_lead_with: "A result you drove at a past company, quantified",
     soft_ask_object: "A 30-day plan for the role (not a resume)",
@@ -102,11 +102,11 @@ const TARGET_PACKS: Record<string, any> = {
 // FOLLOW-UP LADDER
 // =====================================================
 const FOLLOWUP_LADDER = [
-  { step: 1, day: 3, move: "Bump + a slightly new angle", template_shape: "In case this got buried — happy to send [soft-ask object] if next week's better.", rule: "Never just say 'bumping this' with nothing added." },
+  { step: 1, day: 3, move: "Bump + a slightly new angle", template_shape: "In case this got buried, happy to send [soft-ask object] if next week's better.", rule: "Never just say 'bumping this' with nothing added." },
   { step: 2, day: 7, move: "Give value, no ask", template_shape: "Share a relevant trend, result, or idea with zero ask attached.", rule: "This message must be useful even if they never reply." },
-  { step: 3, day: 12, move: "New proof", template_shape: "Just wrapped [similar target] with [result] — thought it was relevant.", rule: "Proof must be new since the first message, or at least new to them." },
-  { step: 4, day: 18, move: "Soft close", template_shape: "I have room for one more [engagement type] this month — want me to send a proposal?", rule: "First time scarcity appears. Only true scarcity." },
-  { step: 5, day: 25, move: "The break-up", template_shape: "I'll stop following up after this. If timing ever changes, I'd love to connect.", rule: "Send it exactly once and mean it. The break-up gets ~30% of all replies — people respond to finality." }
+  { step: 3, day: 12, move: "New proof", template_shape: "Just wrapped [similar target] with [result], thought it was relevant.", rule: "Proof must be new since the first message, or at least new to them." },
+  { step: 4, day: 18, move: "Soft close", template_shape: "I have room for one more [engagement type] this month, want me to send a proposal?", rule: "First time scarcity appears. Only true scarcity." },
+  { step: 5, day: 25, move: "The break-up", template_shape: "I'll stop following up after this. If timing ever changes, I'd love to connect.", rule: "Send it exactly once and mean it. The break-up gets ~30% of all replies, people respond to finality." }
 ];
 
 // =====================================================
@@ -116,7 +116,7 @@ const REPLY_PLAYBOOK: Record<string, any> = {
   price_question: {
     meaning: "Buying signal. They are qualifying you.",
     next_move: "Do NOT send one number. Ask two scoping questions first (scope + timeline or usage), then send a 3-option menu.",
-    reply_shape: "Happy to share — quick two questions so I quote the right thing: [scope question]? [timeline/usage question]?",
+    reply_shape: "Happy to share, quick two questions so I quote the right thing: [scope question]? [timeline/usage question]?",
     trap_to_avoid: "Answering with a single rate. One number is a yes/no decision; three options is a which-one decision."
   },
   interested: {
@@ -135,12 +135,12 @@ const REPLY_PLAYBOOK: Record<string, any> = {
     meaning: "Either true (walk soon) or a soft brush-off (qualify once).",
     next_move: "Qualify once: ask when budget cycles open or what they DO have budget for. If truly zero, exit gracefully and calendar the follow-up.",
     reply_shape: "Understood. When does [next quarter/campaign] budget open up? Happy to be first in line.",
-    trap_to_avoid: "Discounting to fit a budget that was never real. Drop scope, not price — and only when a real number exists."
+    trap_to_avoid: "Discounting to fit a budget that was never real. Drop scope, not price, and only when a real number exists."
   },
   exposure_offer: {
     meaning: "RED FLAG. 'We don't pay but we'll send product / exposure / a tag.'",
     next_move: "Decline politely unless the product/audience value is genuinely strategic for you. This is a walk-away signal in the method.",
-    reply_shape: "I keep paid and gifted separate — if a paid budget opens up I'd love to talk. Meanwhile, good luck with [campaign].",
+    reply_shape: "I keep paid and gifted separate, if a paid budget opens up I'd love to talk. Meanwhile, good luck with [campaign].",
     trap_to_avoid: "Doing paid-quality work for exposure and anchoring yourself at zero."
   },
   spec_request: {
@@ -150,36 +150,36 @@ const REPLY_PLAYBOOK: Record<string, any> = {
     trap_to_avoid: "One free piece 'to show quality.' Your proof points are the quality demonstration."
   },
   pay_on_performance: {
-    meaning: "RED FLAG. 'We'll pay after it performs.' You do not control distribution or their funnel — you don't control performance.",
+    meaning: "RED FLAG. 'We'll pay after it performs.' You do not control distribution or their funnel, you don't control performance.",
     next_move: "Counter with base + bonus if you want the deal, otherwise walk.",
-    reply_shape: "I work base + performance bonus, not pure performance — I don't control your funnel. Base covers the work; upside we share.",
+    reply_shape: "I work base + performance bonus, not pure performance. I don't control your funnel. Base covers the work; upside we share.",
     trap_to_avoid: "Pure rev-share/CPA deals where you carry all the risk."
   },
   ghosted_after_interest: {
     meaning: "Normal. Interest decays; it rarely reverses to hostility.",
     next_move: "Re-enter the ladder at the value-give step (day 7 move), not the bump. New value re-opens doors a bump cannot.",
-    reply_shape: "Saw [new relevant thing] and thought of your [campaign/role/show] — [one-line idea]. Still happy to send [object] whenever useful.",
+    reply_shape: "Saw [new relevant thing] and thought of your [campaign/role/show], [one-line idea]. Still happy to send [object] whenever useful.",
     trap_to_avoid: "'Just checking in' messages. Every re-touch must add something."
   }
 };
 
 // =====================================================
-// PRICING — THE 3-OPTION MENU
+// PRICING. THE 3-OPTION MENU
 // =====================================================
 const PRICING_MENU = {
   rule: "Never send one number. Ask two scoping questions first, then send three tiers.",
   structure: {
-    option_a: "Starter — low anchor. Real value, minimal scope. Exists so B has a floor.",
-    option_b: "Most Popular — the one you want them to take. Price it at your real target. ~60% pick this.",
-    option_c: "Full — high anchor. Everything plus premium extras. Exists so B looks reasonable."
+    option_a: "Starter, low anchor. Real value, minimal scope. Exists so B has a floor.",
+    option_b: "Most Popular, the one you want them to take. Price it at your real target. ~60% pick this.",
+    option_c: "Full, high anchor. Everything plus premium extras. Exists so B looks reasonable."
   },
   negotiation_rule: "Always drop scope, not price. 'That's over budget' is answered by removing a deliverable, never by discounting the same deliverable.",
   scoping_questions_by_target: {
-    brand_deal: ["How many pieces and which platforms?", "Organic only, or paid usage rights too — and for how long?"],
-    ugc: ["How many concepts/variations per month?", "Usage: organic, paid, or whitelisted — and duration?"],
+    brand_deal: ["How many pieces and which platforms?", "Organic only, or paid usage rights too, and for how long?"],
+    ugc: ["How many concepts/variations per month?", "Usage: organic, paid, or whitelisted, and duration?"],
     newsletter_sponsorship: ["Main placement or secondary?", "Single send or a multi-send package?"],
     client_work: ["What does 'done' look like in 90 days?", "Who else touches this internally?"],
-    podcast: ["(Pricing rarely applies — skip menu, confirm logistics)", ""],
+    podcast: ["(Pricing rarely applies, skip menu, confirm logistics)", ""],
     job: ["(Use salary-band research, not a 3-option menu)", ""]
   }
 };
@@ -188,7 +188,7 @@ const PRICING_MENU = {
 // RED FLAGS
 // =====================================================
 const RED_FLAGS = [
-  { flag: "exposure_pay", patterns: ["exposure", "we'll tag you", "send you product", "gifted collab", "in exchange for product"], meaning: "'We don't pay but...' — walk away unless strategically exceptional." },
+  { flag: "exposure_pay", patterns: ["exposure", "we'll tag you", "send you product", "gifted collab", "in exchange for product"], meaning: "'We don't pay but...', walk away unless strategically exceptional." },
   { flag: "spec_work", patterns: ["free test", "on spec", "trial piece", "sample first", "unpaid trial"], meaning: "Paid-quality work for free anchors you at zero. Offer a paid pilot instead." },
   { flag: "pay_on_performance", patterns: ["pay after it performs", "rev share only", "commission only", "performance based only", "if it converts"], meaning: "You don't control their funnel. Base + bonus or walk." },
   { flag: "budget_mismatch", patterns: ["budget is $50", "our budget is small but", "can you do it cheaper", "student budget"], meaning: "A budget that doesn't match the ask. Drop scope to fit, never price." },
@@ -211,7 +211,7 @@ function auditMessage(message: string, targetType?: string) {
 
   for (const p of MONEY_PATTERNS) {
     if (p.test(message)) {
-      violations.push({ rule: "no_money_in_cold_message", severity: "FAIL", detail: `Matched ${p}. The second you ask for money or name a rate in a cold message, you lose. Money enters only after they ask — and then as a 3-option menu.` });
+      violations.push({ rule: "no_money_in_cold_message", severity: "FAIL", detail: `Matched ${p}. The second you ask for money or name a rate in a cold message, you lose. Money enters only after they ask, and then as a 3-option menu.` });
       break;
     }
   }
@@ -229,23 +229,23 @@ function auditMessage(message: string, targetType?: string) {
   }
   for (const p of HARD_ASKS) {
     if (p.test(message)) {
-      violations.push({ rule: "soft_ask_only", severity: "FAIL", detail: "Hard ask detected. Cold messages ask for a conversation or permission to send something small — never a hire, a contract, or a long meeting." });
+      violations.push({ rule: "soft_ask_only", severity: "FAIL", detail: "Hard ask detected. Cold messages ask for a conversation or permission to send something small, never a hire, a contract, or a long meeting." });
       break;
     }
   }
   if (words > 120) violations.push({ rule: "length", severity: "FAIL", detail: `${words} words. Long cold messages scream desperation. Cut to under ~90 words: 1-2 sentence hook, 1-2 sentence bridge, 1 sentence soft ask.` });
-  else if (words > 90) warnings.push({ rule: "length", severity: "WARN", detail: `${words} words — over the ~90-word confidence line. Tighten.` });
+  else if (words > 90) warnings.push({ rule: "length", severity: "WARN", detail: `${words} words, over the ~90-word confidence line. Tighten.` });
 
   const questionMarks = (message.match(/\?/g) || []).length;
   if (questionMarks > 1) warnings.push({ rule: "single_ask", severity: "WARN", detail: `${questionMarks} questions found. One message, one ask. Multiple asks split attention and lower reply rates.` });
   if (questionMarks === 0) warnings.push({ rule: "missing_soft_ask", severity: "WARN", detail: "No question found. The message should end with a soft ask ('want me to send over [2-3 concepts]?')." });
 
   if (firstSentence.includes(" i ") || firstSentence.startsWith("i ")) {
-    warnings.push({ rule: "hook_about_them", severity: "WARN", detail: "First sentence centers on you. The hook is about THEM — a specific detail you found by looking." });
+    warnings.push({ rule: "hook_about_them", severity: "WARN", detail: "First sentence centers on you. The hook is about THEM, a specific detail you found by looking." });
   }
 
   const attachmentHints = /\b(attached|resume attached|see attached|portfolio attached)\b/i;
-  if (attachmentHints.test(message)) warnings.push({ rule: "no_first_touch_attachments", severity: "WARN", detail: "First-touch attachments read as mass outreach and hurt deliverability. Offer to send the object instead — that IS the soft ask." });
+  if (attachmentHints.test(message)) warnings.push({ rule: "no_first_touch_attachments", severity: "WARN", detail: "First-touch attachments read as mass outreach and hurt deliverability. Offer to send the object instead, that IS the soft ask." });
 
   const verdict = violations.length === 0 ? (warnings.length === 0 ? "PASS" : "PASS_WITH_WARNINGS") : "FAIL";
   return {
@@ -263,7 +263,7 @@ function detectRedFlags(text: string) {
   const hits = RED_FLAGS.filter(rf => rf.patterns.some(p => lower.includes(p)));
   return {
     red_flags_found: hits.map(h => ({ flag: h.flag, meaning: h.meaning })),
-    verdict: hits.length === 0 ? "CLEAN — no walk-away signals detected. Still verify budget matches ask." : hits.length >= 2 ? "WALK — multiple walk-away signals." : "CAUTION — one walk-away signal. Counter once (see reply playbook), then walk if unchanged.",
+    verdict: hits.length === 0 ? "CLEAN, no walk-away signals detected. Still verify budget matches ask." : hits.length >= 2 ? "WALK, multiple walk-away signals." : "CAUTION, one walk-away signal. Counter once (see reply playbook), then walk if unchanged.",
     reminder: "No reply after all 5 follow-ups is also a red flag: not a fit right now, move on."
   };
 }
@@ -320,7 +320,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
     },
     {
       name: "build_pricing_menu",
-      description: "Returns the 3-option menu structure (Starter / Most Popular / Full), the two scoping questions to ask FIRST for the target type, and the drop-scope-not-price negotiation rule. Use only after the prospect asks about price — never in a cold message.",
+      description: "Returns the 3-option menu structure (Starter / Most Popular / Full), the two scoping questions to ask FIRST for the target type, and the drop-scope-not-price negotiation rule. Use only after the prospect asks about price, never in a cold message.",
       inputSchema: {
         type: "object",
         properties: { target_type: { type: "string", enum: Object.keys(TARGET_PACKS) } },
@@ -375,7 +375,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       why: "One pitch and quitting leaves almost half your replies on the table. Each rung adds value; none just say 'bumping this.'",
       ladder: FOLLOWUP_LADDER,
       soft_ask_object: pack ? pack.soft_ask_object : "your target pack's soft-ask object",
-      exit_rule: "No reply after all 5: not a fit right now. Move on — that is method, not failure."
+      exit_rule: "No reply after all 5: not a fit right now. Move on, that is method, not failure."
     });
   }
 
@@ -405,7 +405,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 
   if (name === "get_full_pack") {
     return wrap({
-      pack: "Outbound Engine MCP — Complete Method v1.0",
+      pack: "Outbound Engine MCP. Complete Method v1.0",
       author: "Elisabeth Hitz",
       modules: {
         core_rules: CORE_RULES,
